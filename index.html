@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty Booking — Appointment Platform</title>
+  <meta name="description" content="Mobile-first booking and request platform for beauty services.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Beauty Booking home">
+      <span class="brand-mark">BB</span>
+      <span>Beauty Booking</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#request">Requests</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Mobile-first appointment platform</p>
+      <h1 id="hero-title">Book beauty appointments Tuesday to Friday, 10:00-18:00.</h1>
+      <p>Choose a bookable treatment, pick an available time, or send a request-only enquiry for bridal makeup package and makeup appointments. Request-only services are handled personally.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#booking">Book an appointment</a>
+        <a class="button secondary" href="#request">Request makeup service</a>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <p class="eyebrow">Service menu</p>
+        <h2 id="services-title">Services, durations, and booking type</h2>
+        <p>Prices are editable by the admin in this prototype. Direct booking is available only for timed services.</p>
+      </div>
+      <div class="service-grid" id="service-grid" aria-live="polite"></div>
+      <noscript>
+        <ul>
+          <li>Lash lamination — 60 minutes</li>
+          <li>Eyebrow lamination — 60 minutes</li>
+          <li>Lash & Eyebrow lamination — 120 minutes</li>
+          <li>Lip blushing — 120 minutes</li>
+          <li>Bridal makeup package — request</li>
+          <li>Makeup appointments — request</li>
+        </ul>
+      </noscript>
+    </section>
+
+    <section class="section panel" id="booking" aria-labelledby="booking-title">
+      <div class="section-heading">
+        <p class="eyebrow">Direct booking</p>
+        <h2 id="booking-title">Book an appointment</h2>
+        <p>Available slots are generated from Tuesday to Friday working hours, 10:00-18:00, using the service duration.</p>
+      </div>
+      <form id="booking-form" class="form-card">
+        <label for="booking-service">Bookable service</label>
+        <select id="booking-service" required></select>
+
+        <label for="booking-date">Date</label>
+        <input id="booking-date" type="date" required>
+
+        <label for="booking-time">Available time</label>
+        <select id="booking-time" required></select>
+
+        <label for="client-name">Full name</label>
+        <input id="client-name" type="text" autocomplete="name" required>
+
+        <label for="client-phone">Phone</label>
+        <input id="client-phone" type="tel" autocomplete="tel" required>
+
+        <label for="client-email">Email</label>
+        <input id="client-email" type="email" autocomplete="email">
+
+        <button class="button primary" type="submit">Submit booking</button>
+      </form>
+    </section>
+
+    <section class="section panel muted" id="request" aria-labelledby="request-title">
+      <div class="section-heading">
+        <p class="eyebrow">Request-only</p>
+        <h2 id="request-title">Request bridal or makeup appointments</h2>
+        <p>Bridal makeup package and Makeup appointments are request-only. Submit your details and you will be contacted personally for this service.</p>
+      </div>
+      <form id="request-form" class="form-card">
+        <label for="request-service">Request-only service</label>
+        <select id="request-service" required></select>
+
+        <label for="request-name">Full name</label>
+        <input id="request-name" type="text" autocomplete="name" required>
+
+        <label for="request-phone">Phone</label>
+        <input id="request-phone" type="tel" autocomplete="tel" required>
+
+        <label for="request-email">Email</label>
+        <input id="request-email" type="email" autocomplete="email">
+
+        <label for="request-notes">Preferred date, event details, or notes</label>
+        <textarea id="request-notes" rows="4" required></textarea>
+
+        <button class="button primary" type="submit">Send request</button>
+      </form>
+    </section>
+
+    <section class="section" id="confirmation" aria-labelledby="confirmation-title">
+      <p class="eyebrow">Status</p>
+      <h2 id="confirmation-title">Confirmation</h2>
+      <div id="status-message" class="status-card" role="status">No booking or request submitted yet.</div>
+    </section>
+
+    <section class="section admin" id="admin" aria-labelledby="admin-title">
+      <div class="section-heading">
+        <p class="eyebrow">Admin prototype</p>
+        <h2 id="admin-title">Manage prices, availability, appointments, and requests</h2>
+        <p>This implementation keeps editable prototype data in localStorage so the UX can be reviewed before a backend is approved.</p>
+      </div>
+
+      <div class="admin-grid">
+        <article id="admin-services" class="admin-card">
+          <h3>Service prices and availability</h3>
+          <div id="admin-service-list"></div>
+        </article>
+
+        <article id="admin-availability" class="admin-card">
+          <h3>Block appointment time</h3>
+          <form id="block-form" class="compact-form">
+            <label for="block-date">Date</label>
+            <input id="block-date" type="date" required>
+            <label for="block-start">Start</label>
+            <input id="block-start" type="time" min="10:00" max="18:00" required>
+            <label for="block-end">End</label>
+            <input id="block-end" type="time" min="10:00" max="18:00" required>
+            <button class="button secondary" type="submit">Block time</button>
+          </form>
+          <ul id="blocked-list"></ul>
+        </article>
+
+        <article id="admin-appointments" class="admin-card">
+          <h3>Appointments</h3>
+          <div id="appointment-list" class="stack-list"></div>
+        </article>
+
+        <article id="admin-requests" class="admin-card">
+          <h3>Request-only enquiries</h3>
+          <div id="request-list" class="stack-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototype implementation. Business rules: Tuesday to Friday, 10:00-18:00.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
